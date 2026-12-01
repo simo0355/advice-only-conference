@@ -568,9 +568,7 @@ function WhyAttend() {
   const reasons = [
     { title: "Real Community", desc: "Connect face-to-face with advisors who share your values. Build partnerships, referral relationships, and lifelong friendships with those who get it." },
     { title: "Actionable Education", desc: "Deep-dive sessions on building and scaling an Advice-Only practice, compliance, marketing, pricing strategies, and the business of serving clients on your terms." },
-    { title: "Fresh Inspiration", desc: "Reignite your passion for the work. Leave buzzing with new ideas, renewed energy, and a clear vision for where your practice is headed." },
     { title: "Shape the Movement", desc: "Be part of defining what Advice-Only means for the next decade. Your voice and your presence help build the future of fiduciary planning." },
-    { title: "Beautiful Venue", desc: "We find spaces that inspire — expect natural light, great energy, and an atmosphere that matches the quality of the conversations happening inside." },
     { title: "Celebrate the Win", desc: "You chose the hardest, most principled path in financial planning. Come celebrate that with people who understand exactly what you've built." },
   ];
   const isMobile = useIsMobile();
@@ -592,7 +590,7 @@ function WhyAttend() {
               <div style={{
                 padding: isMobile ? "24px 20px" : "32px 36px",
                 borderRight: !isMobile && i % 2 === 0 ? `1px solid ${C.grayLight}` : "none",
-                borderBottom: isMobile ? (i < reasons.length - 1 ? `1px solid ${C.grayLight}` : "none") : (i < 4 ? `1px solid ${C.grayLight}` : "none"),
+                borderBottom: isMobile ? (i < reasons.length - 1 ? `1px solid ${C.grayLight}` : "none") : (i < reasons.length - 2 ? `1px solid ${C.grayLight}` : "none"),
                 display: "flex", gap: 20, alignItems: "flex-start"
               }}>
                 <div style={{ width: 3, flexShrink: 0, alignSelf: "stretch", background: C.amber, borderRadius: 2, marginTop: 2 }} />
