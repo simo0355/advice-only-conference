@@ -364,7 +364,7 @@ function Reveal({ children, delay = 0, style = {} }) {
 // ─── Navigation ────────────────────────────────────────────────────────────
 function Nav({ scrolled }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const links = ["About", "Tickets", "FAQ"];
+  const links = ["About", "Venue", "Tickets", "FAQ"];
 
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -610,6 +610,126 @@ function WhyAttend() {
 }
 
 
+// ─── Venue & Hotel ─────────────────────────────────────────────────────────
+function Venue() {
+  const isMobile = useIsMobile();
+  const address = "440 14th St, Denver, CO 80202";
+  const directionsUrl = "https://maps.google.com/?q=Hyatt+Place+Denver+Downtown+440+14th+St+Denver+CO+80202";
+  const hotelUrl = "https://www.hyatt.com/hyatt-place/en-US/denzd-hyatt-place-denver-downtown";
+  const cardStyle = { background: C.white, borderRadius: 16, overflow: "hidden", border: `1px solid ${C.grayLight}`, boxShadow: "0 8px 32px rgba(11,31,58,0.08)", height: "100%", display: "flex", flexDirection: "column" };
+  const labelStyle = { fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.6)", marginBottom: 6 };
+  const headingStyle = { fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: "1.7rem", color: C.white, lineHeight: 1.05 };
+  const bodyStyle = { fontFamily: "'Outfit', sans-serif", fontSize: "0.95rem", color: C.bodyText, lineHeight: 1.75 };
+  const secondaryBtn = { display: "inline-flex", alignItems: "center", justifyContent: "center", border: `2px solid ${C.grayLight}`, color: C.grayMid, fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: "0.9rem", letterSpacing: "0.04em", padding: "12px 22px", borderRadius: 4, transition: "border-color 0.2s, color 0.2s" };
+  const hoverOn = (e) => { e.currentTarget.style.borderColor = C.navy; e.currentTarget.style.color = C.navy; };
+  const hoverOff = (e) => { e.currentTarget.style.borderColor = C.grayLight; e.currentTarget.style.color = C.grayMid; };
+
+  return (
+    <section id="venue" style={{ padding: isMobile ? "60px 20px" : "96px 32px", background: C.creamLight }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <Reveal>
+          <div style={{ textAlign: "center", marginBottom: 56 }}>
+            <div className="section-label">Where We're Gathering</div>
+            <div className="divider divider-center" />
+            <h2 className="section-heading" style={{ fontSize: "clamp(2rem, 4vw, 3rem)", marginBottom: 12 }}>
+              Hyatt Place Denver Downtown
+            </h2>
+            <p style={{ fontFamily: "'Outfit', sans-serif", color: C.grayMid, fontSize: "0.98rem", maxWidth: 600, margin: "0 auto", lineHeight: 1.7 }}>
+              The conference and our hotel are under one roof in the heart of downtown Denver. Stay where the sessions happen — no commute, just an elevator ride to the room.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="hotel-grid" style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(auto-fit, minmax(440px, 1fr))", gap: 24, marginBottom: 48 }}>
+          {/* Venue */}
+          <Reveal delay={0.1} style={{ height: "100%" }}>
+            <div style={cardStyle}>
+              <div className="hotel-card-header" style={{ background: `linear-gradient(135deg, ${C.navy} 0%, #0F2847 100%)`, padding: "28px 32px" }}>
+                <div style={labelStyle}>The Venue</div>
+                <h3 style={{ ...headingStyle, marginBottom: 8 }}>Longs Peak &amp; Grays Peak Rooms</h3>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "0.85rem", color: "rgba(255,255,255,0.5)", display: "flex", alignItems: "center", gap: 6 }}>
+                  <span>📍</span><span>{address}</span>
+                </div>
+              </div>
+              <div className="hotel-card-body" style={{ padding: "24px 32px 32px", flex: 1, display: "flex", flexDirection: "column" }}>
+                <p style={{ ...bodyStyle, marginBottom: 24, flex: 1 }}>
+                  All keynotes, breakouts, and conversations happen in the Longs Peak and Grays Peak rooms at Hyatt Place Denver Downtown — May 11–12, 2027.
+                </p>
+                <div className="hotel-btns" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                  <a href={directionsUrl} target="_blank" rel="noopener noreferrer" style={secondaryBtn} onMouseEnter={hoverOn} onMouseLeave={hoverOff}>
+                    📍 Directions
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Room block */}
+          <Reveal delay={0.15} style={{ height: "100%" }}>
+            <div style={{ ...cardStyle, border: `2px solid ${C.amber}` }}>
+              <div className="hotel-card-header" style={{ background: `linear-gradient(135deg, #0F2847 0%, #0A3D62 100%)`, padding: "28px 32px", display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16 }}>
+                <div>
+                  <div style={labelStyle}>Conference Room Block</div>
+                  <h3 style={headingStyle}>Stay On-Site</h3>
+                </div>
+                <div style={{ textAlign: "right", flexShrink: 0 }}>
+                  <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: "2.6rem", color: C.white, lineHeight: 1 }}>$179</div>
+                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "0.68rem", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: C.amber, marginTop: 4 }}>per night</div>
+                </div>
+              </div>
+              <div className="hotel-card-body" style={{ padding: "24px 32px 32px", flex: 1, display: "flex", flexDirection: "column" }}>
+                <ul style={{ listStyle: "none", marginBottom: 24, flex: 1 }}>
+                  {[
+                    "Discounted group rate of $179/night",
+                    "Available the nights of May 10 & 11, 2027",
+                    "Check in Monday, May 10 · Check out Wednesday, May 12",
+                    "Same building as the conference",
+                  ].map((p) => (
+                    <li key={p} style={{ fontFamily: "'Outfit', sans-serif", fontSize: "0.9rem", color: C.bodyText, padding: "7px 0", display: "flex", alignItems: "flex-start", gap: 10, borderBottom: `1px solid ${C.grayLight}` }}>
+                      <span style={{ color: C.teal, fontWeight: 700, marginTop: 1 }}>✓</span>{p}
+                    </li>
+                  ))}
+                </ul>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "0.85rem", color: C.grayMid, lineHeight: 1.6, marginBottom: 20 }}>
+                  Booking details for the room block are coming soon. Questions? Email{" "}
+                  <a href="mailto:info@adviceonlynetwork.com" style={{ color: C.tealDark, fontWeight: 600 }}>info@adviceonlynetwork.com</a>.
+                </p>
+                <div className="hotel-btns" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                  <a href={hotelUrl} target="_blank" rel="noopener noreferrer" className="cta-primary" style={{ background: C.navy, color: C.white, fontSize: "0.9rem", padding: "14px 24px", textAlign: "center" }}>
+                    View Hotel →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Map */}
+        <Reveal>
+          <div style={{ borderRadius: 12, overflow: "hidden", height: isMobile ? 280 : 380, position: "relative", border: `1px solid ${C.grayLight}`, boxShadow: "0 8px 32px rgba(11,31,58,0.08)" }}>
+            <iframe
+              title="Hyatt Place Denver Downtown"
+              src="https://www.google.com/maps?q=Hyatt+Place+Denver+Downtown,+440+14th+St,+Denver,+CO+80202&output=embed"
+              width="100%"
+              height="100%"
+              style={{ border: 0, display: "block" }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            <div className="map-overlay" style={{ position: "absolute", bottom: 16, left: "50%", transform: "translateX(-50%)", background: "rgba(255,255,255,0.97)", backdropFilter: "blur(8px)", borderRadius: 100, padding: "10px 10px 10px 20px", display: "flex", alignItems: "center", gap: 14, boxShadow: "0 4px 24px rgba(11,31,58,0.15)", whiteSpace: "nowrap" }}>
+              <span style={{ fontSize: "1rem" }}>📍</span>
+              <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: "0.88rem", color: C.navy }}>{address}</span>
+              <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="cta-primary" style={{ background: C.navy, color: C.white, padding: "8px 18px", fontSize: "0.78rem", borderRadius: 100, letterSpacing: "0.04em" }}>
+                Get Directions →
+              </a>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
 
 // ─── Tickets ───────────────────────────────────────────────────────────────
 function Tickets() {
@@ -697,6 +817,7 @@ function FAQ() {
   const items = [
     { q: "Who is this conference for?", a: "The Advice-Only Conference is designed for Advice-Only financial planners, advisors considering making the switch to an Advice-Only model, and anyone who believes in the future of real financial planning with reduced conflicts of interest." },
     { q: "What does 'Advice-Only' mean?", a: "Advice-Only financial planners charge solely for their advice — no commissions, no assets under management fees, and no product sales. They provide pure, fiduciary guidance with reduced conflicts of interest." },
+    { q: "Where should I stay?", a: "The conference takes place at Hyatt Place Denver Downtown (440 14th St, Denver, CO 80202), and we have a room block there at a discounted rate of $179/night for the nights of May 10 and 11, 2027. Staying on-site means you're just an elevator ride from every session. Booking details are coming soon — email info@adviceonlynetwork.com with any questions." },
     { q: "What's the dress code?", a: "Come as you are! We want you to be comfortable, so wear whatever you feel good in. This is a welcoming, relaxed environment — there's no need to dress up." },
     { q: "What is your inclusion & harassment policy?", a: "The Advice-Only Conference is committed to being a safe, welcoming, and harassment-free experience for everyone, regardless of gender, gender identity, age, sexual orientation, disability, physical appearance, race, ethnicity, religion, or any other characteristic. We do not tolerate harassment of any kind. All attendees, speakers, sponsors, and staff are expected to treat one another with respect and kindness. Anyone asked to stop harassing behavior is expected to comply immediately. If you experience or witness harassment, please report it to a conference organizer right away. We are here to support you." },
     { q: "Will sessions be recorded?", a: "We are not planning to record the 2027 conference. It's all about being in the room — the conversations, connections, and energy that can only happen in person. That said, we'll revisit this as the event grows." },
@@ -825,7 +946,7 @@ function Footer() {
           </div>
           <div>
             <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: "0.78rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.35)", marginBottom: 16 }}>Quick Links</div>
-            {["About", "Tickets", "FAQ"].map((l) => (
+            {["About", "Venue", "Tickets", "FAQ"].map((l) => (
               <div key={l} style={{ marginBottom: 8 }}>
                 <a href={`#${l.toLowerCase()}`} style={{ fontFamily: "'Outfit', sans-serif", fontSize: "0.9rem", color: "rgba(255,255,255,0.5)", transition: "color 0.2s" }}
                   onMouseEnter={e => e.target.style.color = C.white}
@@ -874,6 +995,7 @@ export default function AdviceOnlyConference() {
       <Hero />
       <About />
       <WhyAttend />
+      <Venue />
       <Tickets />
       <FAQ />
       <PressStrip />
