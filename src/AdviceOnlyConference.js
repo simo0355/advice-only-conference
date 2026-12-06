@@ -614,6 +614,7 @@ function Venue() {
   const address = "440 14th St, Denver, CO 80202";
   const directionsUrl = "https://maps.google.com/?q=Hyatt+Place+Denver+Downtown+440+14th+St+Denver+CO+80202";
   const hotelUrl = "https://www.hyatt.com/hyatt-place/en-US/denzd-hyatt-place-denver-downtown";
+  const bookingUrl = "https://www.hyatt.com/events/en-US/group-booking/DENXD/36299224/G-AONE";
   const cardStyle = { background: C.white, borderRadius: 16, overflow: "hidden", border: `1px solid ${C.grayLight}`, boxShadow: "0 8px 32px rgba(11,31,58,0.08)", height: "100%", display: "flex", flexDirection: "column" };
   const labelStyle = { fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.6)", marginBottom: 6 };
   const headingStyle = { fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: "1.7rem", color: C.white, lineHeight: 1.05 };
@@ -689,12 +690,15 @@ function Venue() {
                   ))}
                 </ul>
                 <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "0.85rem", color: C.grayMid, lineHeight: 1.6, marginBottom: 20 }}>
-                  Booking details for the room block are coming soon. Questions? Email{" "}
+                  Book through our group link to get the conference rate. Questions? Email{" "}
                   <a href="mailto:info@adviceonlynetwork.com" style={{ color: C.tealDark, fontWeight: 600 }}>info@adviceonlynetwork.com</a>.
                 </p>
                 <div className="hotel-btns" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                  <a href={hotelUrl} target="_blank" rel="noopener noreferrer" className="cta-primary" style={{ background: C.navy, color: C.white, fontSize: "0.9rem", padding: "14px 24px", textAlign: "center" }}>
-                    View Hotel →
+                  <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="cta-primary" style={{ background: C.navy, color: C.white, fontSize: "0.9rem", padding: "14px 24px", textAlign: "center" }}>
+                    Book Your Room →
+                  </a>
+                  <a href={hotelUrl} target="_blank" rel="noopener noreferrer" style={secondaryBtn} onMouseEnter={hoverOn} onMouseLeave={hoverOff}>
+                    View Hotel
                   </a>
                 </div>
               </div>
@@ -815,7 +819,7 @@ function FAQ() {
   const items = [
     { q: "Who is this conference for?", a: "The Advice-Only Conference is designed for Advice-Only financial planners, advisors considering making the switch to an Advice-Only model, and anyone who believes in the future of real financial planning with reduced conflicts of interest." },
     { q: "What does 'Advice-Only' mean?", a: "Advice-Only financial planners charge solely for their advice — no commissions, no assets under management fees, and no product sales. They provide pure, fiduciary guidance with reduced conflicts of interest." },
-    { q: "Where should I stay?", a: "The conference takes place at Hyatt Place Denver Downtown (440 14th St, Denver, CO 80202), and we have a room block there at a discounted rate of $179/night for the nights of May 10 and 11, 2027. Staying on-site means you're just an elevator ride from every session. Booking details are coming soon — email info@adviceonlynetwork.com with any questions." },
+    { q: "Where should I stay?", a: "The conference takes place at Hyatt Place Denver Downtown (440 14th St, Denver, CO 80202), and we have a room block there at a discounted rate of $179/night for the nights of May 10 and 11, 2027. Staying on-site means you're just an elevator ride from every session. Book through our group link at https://www.hyatt.com/events/en-US/group-booking/DENXD/36299224/G-AONE to get the conference rate, or email info@adviceonlynetwork.com with any questions." },
     { q: "What's the dress code?", a: "Come as you are! We want you to be comfortable, so wear whatever you feel good in. This is a welcoming, relaxed environment — there's no need to dress up." },
     { q: "What is your inclusion & harassment policy?", a: "The Advice-Only Conference is committed to being a safe, welcoming, and harassment-free experience for everyone, regardless of gender, gender identity, age, sexual orientation, disability, physical appearance, race, ethnicity, religion, or any other characteristic. We do not tolerate harassment of any kind. All attendees, speakers, sponsors, and staff are expected to treat one another with respect and kindness. Anyone asked to stop harassing behavior is expected to comply immediately. If you experience or witness harassment, please report it to a conference organizer right away. We are here to support you." },
     { q: "Will sessions be recorded?", a: "We are not planning to record the 2027 conference. It's all about being in the room — the conversations, connections, and energy that can only happen in person. That said, we'll revisit this as the event grows." },
